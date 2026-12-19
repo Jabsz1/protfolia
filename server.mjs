@@ -30,6 +30,7 @@ const staticTypes = {
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
+  ".woff2": "font/woff2",
 };
 const previewTypes = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp" };
 const acceptedFiles = new Set([...Object.keys(previewTypes), ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".csv", ".txt", ".eml", ".msg", ".html", ".htm", ".css", ".js", ".json", ".md", ".zip"]);
@@ -239,7 +240,7 @@ async function handleApi(request, response, url) {
 function serveSite(request, response, path) {
   if (!["GET", "HEAD"].includes(request.method)) throw new RequestError(405, "Method not allowed.");
   const name = path === "/" ? "index.html" : path.slice(1);
-  const allowed = name === "index.html" || name === "favicon.svg" || /^assets\/[^/\\]+$/.test(name);
+  const allowed = name === "index.html" || name === "favicon.svg" || /^assets\/(?:fonts\/)?[^/\\]+$/.test(name);
   const file = resolve(site, name);
   if (!allowed || !file.startsWith(resolve(site) + sep)) throw new RequestError(404, "Page not found.");
   const stats = statSync(file, { throwIfNoEntry: false });
@@ -247,7 +248,7 @@ function serveSite(request, response, path) {
   response.writeHead(200, {
     "Content-Type": staticTypes[extname(file)] || "application/octet-stream",
     "Content-Length": stats.size,
-    "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+    "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
   });
   if (request.method === "HEAD") return response.end();
   createReadStream(file).on("error", () => response.destroy()).pipe(response);

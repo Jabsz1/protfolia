@@ -4,7 +4,7 @@
 <head>
     <meta charSet="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" data-precedence="default" />
+    <link rel="preload" as="image" type="image/webp" imagesrcset="./assets/portrait-420.webp 420w, ./assets/portrait-800.webp 800w" imagesizes="(max-width: 360px) 156px, (max-width: 520px) 43vw, (max-width: 720px) 224px, (max-width: 920px) 42vw, 400px" fetchpriority="high" />
     <link rel="stylesheet" href="./assets/styles-8ML5TzaR.css" data-precedence="default" />
     <title>Fathima Rummanah Rishan | Business &amp; IT Portfolio</title>
     <meta name="author" content="Fathima Rummanah Rishan" />
@@ -13,10 +13,8 @@
     <meta property="og:description" content="The professional portfolio of Fathima Rummanah Rishan, an aspiring Business and IT professional in Sri Lanka. Explore her education, technical skills, academic coursework and career interests." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-<meta name="twitter:title" content="Fathima Rummanah Rishan | Business &amp;amp; IT Portfolio">
+<meta name="twitter:title" content="Fathima Rummanah Rishan | Business &amp; IT Portfolio">
     <meta name="twitter:description" content="The professional portfolio of Fathima Rummanah Rishan, an aspiring Business and IT professional in Sri Lanka. Explore her education, technical skills, academic coursework and career interests.">
     <link rel="stylesheet" href="./assets/portfolio.css" />
     <script type="module" src="./assets/portfolio.js"></script>
@@ -25,7 +23,7 @@
 <body>
     <!--$-->
     <div class="min-h-screen overflow-x-clip bg-background text-foreground"><a href="#main-content" class="skip-link">Skip to content</a>
-        <header class="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-xl">
+        <header class="site-header sticky top-0 z-50 border-b border-border/70">
             <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12"><a href="#home" class="group flex min-w-0 items-center gap-3" aria-label="Fathima Rummanah Rishan — back to home"><span class="flex size-11 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-secondary font-display text-lg text-primary transition-transform duration-300 group-hover:-rotate-6">FR</span><span class="hidden min-w-0 sm:block"><span class="block truncate text-sm font-bold tracking-[-0.01em] text-foreground">Fathima Rummanah Rishan</span><span class="block text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Business &amp; IT Portfolio</span></span></a>
                 <nav class="hidden items-center gap-8 lg:flex" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#coursework">Experience</a><a href="#contact">Contact</a></nav>
                             <a
@@ -37,20 +35,23 @@
         <main id="main-content">
 
             <section id="home" class="portfolio-hero" aria-labelledby="hero-name">
-                <div class="hero-light" aria-hidden="true"></div>
-                <div class="hero-inner">
-                    <div class="hero-copy">
-                        <p class="hero-kicker">Business &amp; IT Portfolio</p>
+                <div class="portfolio-hero-light" aria-hidden="true"></div>
+                <div class="portfolio-hero-inner">
+                    <div class="portfolio-hero-copy">
+                        <p class="portfolio-hero-kicker">Business &amp; IT Portfolio</p>
                         <h1 id="hero-name">Fathima<br />Rummanah <em>Rishan</em></h1>
-                        <p class="hero-intro">A Business and IT foundation graduate exploring design, technology and practical problem-solving.</p>
-                        <div class="hero-actions">
+                        <p class="portfolio-hero-intro">A Business and IT foundation graduate exploring design, technology and practical problem-solving.</p>
+                        <div class="portfolio-hero-actions">
                             <a class="portfolio-button" href="#skills">Explore my work <span aria-hidden="true">↗</span></a>
                             <a class="portfolio-button secondary" href="#about">About me</a>
                         </div>
                     </div>
-                    <div class="hero-media">
-                        <div class="hero-orbit" aria-hidden="true"></div>
-                        <div class="hero-portrait"><img src="./assets/portrait.webp" alt="Fathima Rummanah Rishan" fetchpriority="high" /></div>
+                    <div class="portfolio-hero-media">
+                        <div class="portfolio-hero-orbit" aria-hidden="true"></div>
+                        <picture class="portfolio-hero-portrait">
+                            <source type="image/webp" srcset="./assets/portrait-420.webp 420w, ./assets/portrait-800.webp 800w" sizes="(max-width: 360px) 156px, (max-width: 520px) 43vw, (max-width: 720px) 224px, (max-width: 920px) 42vw, 400px" />
+                            <img src="./assets/portrait-fallback.jpg" alt="Fathima Rummanah Rishan" width="640" height="853" fetchpriority="high" />
+                        </picture>
                     </div>
                 </div>
             </section>
