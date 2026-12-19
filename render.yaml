@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: fathima-portfolio
+    runtime: node
+    plan: starter
+    buildCommand: node --check server.mjs
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: portfolio-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORTFOLIO_DATA_DIR
+        value: /var/data
+      - key: ADMIN_PASSWORD
+        sync: false

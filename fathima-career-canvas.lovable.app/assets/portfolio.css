@@ -1,0 +1,100 @@
+[hidden] { display: none !important; }
+html { scroll-padding-top: 5.5rem; }
+.portfolio-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f8f1fb, #ecddf3);
+  color: #261732;
+}
+.hero-inner {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.05fr minmax(0, .95fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  max-width: 80rem;
+  min-height: min(43rem, calc(100svh - 5rem));
+  margin-inline: auto;
+  padding: clamp(3.5rem, 8vw, 7rem) clamp(1.25rem, 6vw, 5rem);
+}
+.hero-copy, .hero-media { min-width: 0; }
+.hero-kicker { margin-bottom: 1.15rem; color: #72468e; font-size: .75rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+.hero-copy h1 {
+  font: 400 clamp(2.75rem, 6.4vw, 6rem)/.99 "DM Serif Display", Georgia, serif;
+  letter-spacing: -.045em;
+}
+.hero-copy em { color: #764c8b; }
+.hero-intro { max-width: 33ch; margin-top: 1.45rem; color: #574362; font-size: clamp(1rem, 1.7vw, 1.2rem); line-height: 1.7; }
+.hero-actions, .form-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.hero-actions { margin-top: 1.8rem; }
+.portfolio-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45em;
+  min-height: 2.8rem; width: fit-content; padding: .6rem 1.1rem; border-radius: 999px;
+  background: #613679; color: #fff; font-weight: 800; font-size: .88rem; cursor: pointer;
+  transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.portfolio-button:hover { background: #4b285e; box-shadow: 0 6px 18px #40204728; transform: translateY(-2px); }
+.portfolio-button.secondary { background: #fff8; color: #4b285e; border: 1px solid #764c8b46; }
+.hero-media { position: relative; width: min(100%, 25rem); justify-self: center; }
+.hero-portrait {
+  overflow: hidden; aspect-ratio: 4 / 5; border: .5rem solid #fff9; border-radius: 46% 46% 22% 22% / 33% 33% 16% 16%;
+  background: #e6d1ec; box-shadow: 0 30px 65px #633d7a36;
+}
+.hero-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.hero-orbit { position: absolute; z-index: -1; inset: -1rem -1.15rem; border: 1px solid #855f9e62; border-radius: 48% 48% 24% 24% / 34% 34% 17% 17%; transform: rotate(-9deg); }
+.hero-light { position: absolute; z-index: -2; right: 3%; top: -21%; width: min(50rem, 90vw); aspect-ratio: 1; background: radial-gradient(circle, #fff9f5, #f9e7fe90 39%, transparent 68%); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * { animation: hero-copy-in .82s both cubic-bezier(.2,.75,.25,1); }
+  .hero-copy h1 { animation-delay: .09s; }
+  .hero-intro { animation-delay: .20s; }
+  .hero-actions { animation-delay: .29s; }
+  .hero-media { animation: hero-portrait-in 1.1s .12s both cubic-bezier(.2,.75,.25,1); }
+  .hero-light { animation: hero-light-drift 11s 2 alternate ease-in-out; }
+}
+@keyframes hero-copy-in { from { opacity: 0; transform: translateY(1.05rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hero-portrait-in { from { opacity: 0; transform: translateY(1.2rem) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes hero-light-drift { from { transform: translate(0,0); } to { transform: translate(-15%, 16%); } }
+@media (max-width: 720px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 2.8rem; }
+  .hero-media { width: min(82%, 18rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-button { transition: none; }
+  .portfolio-button:hover { transform: none; }
+}
+.mobile-navigation.is-open { visibility: visible; opacity: 1; transform: none; pointer-events: auto; }
+.work-link { align-self: center; flex: 0 0 auto; color: #704389; font-size: .76rem; font-weight: 800; }
+.work-link:hover { text-decoration: underline; }
+.admin-trigger { width: fit-content; min-height: 2rem; padding: .25rem .72rem; border: 1px solid currentColor; border-radius: 999px; color: inherit; cursor: pointer; }
+.admin-trigger:hover { color: #fff; }
+.portfolio-dialog {
+  position: fixed; inset: 0; margin: auto; width: min(calc(100% - 1.5rem), 43rem); max-height: min(88dvh, 50rem); overflow: auto;
+  border: 1px solid #dacde4; border-radius: 1.35rem; background: #fffbff; color: #261732;
+  box-shadow: 0 18px 80px #30133c50;
+}
+.portfolio-dialog::backdrop { background: #21172bae; }
+.dialog-inner { padding: clamp(1.1rem, 4.5vw, 2rem); }
+.dialog-heading, .admin-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.dialog-heading { margin-bottom: 1.25rem; }
+.dialog-heading h2 { overflow-wrap: anywhere; font: 400 clamp(1.85rem, 5vw, 2.65rem)/1.04 "DM Serif Display", Georgia, serif; }
+.dialog-close { min-width: 2.75rem; min-height: 2.75rem; border: 1px solid #d9c9e3; border-radius: 50%; font-size: 1.5rem; cursor: pointer; }
+.admin-toolbar { margin-bottom: 1.15rem; }
+.admin-toolbar h3, .work-card h3 { font-weight: 800; }
+.portfolio-form { display: grid; gap: .85rem; }
+.portfolio-form label { display: grid; gap: .35rem; font-size: .9rem; font-weight: 800; }
+.portfolio-form :is(input, textarea, select) { width: 100%; min-width: 0; padding: .6rem .7rem; border: 1px solid #cbb8d6; border-radius: .55rem; background: white; color: #261732; font-weight: 500; }
+.portfolio-form .checkbox-label { display: flex; align-items: center; }
+.portfolio-form .checkbox-label input { width: auto; }
+.field-help, .form-status { font-size: .85rem; color: #64516e; }
+.form-status:empty { display: none; }
+.form-status { margin-top: .9rem; }
+.form-status[data-error] { color: #9f2448; }
+.quiet-button { padding: .45rem .55rem; color: #613679; font-size: .84rem; font-weight: 800; cursor: pointer; }
+.quiet-button:hover { text-decoration: underline; }
+.work-list, .admin-list { display: grid; gap: .85rem; }
+.admin-list { margin-top: 1.3rem; list-style: none; }
+.work-card, .admin-list li { padding: .95rem; border: 1px solid #e0d3e8; border-radius: .8rem; overflow-wrap: anywhere; }
+.work-card p { margin-top: .4rem; white-space: pre-wrap; color: #594764; }
+.work-card img { display: block; max-height: 22rem; width: auto; max-width: 100%; margin: .7rem auto; border-radius: .55rem; }
+.work-card a { display: inline-block; margin: .7rem .75rem 0 0; color: #613679; text-decoration: underline; font-size: .88rem; font-weight: 800; }
+body:has(.portfolio-dialog[open]) { overflow: hidden; }
